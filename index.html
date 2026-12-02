@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#faf3f7" />
+  <meta name="description" content="Laboratorium struktur data interaktif: pelajari Array, Linked List, Stack, Queue, Tree, dan Graph dengan simulasi visual." />
+  <title>Tech With Ima — Laboratorium Struktur Data</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pastel.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#beranda" aria-label="Tech With Ima"><span class="brand-mark">T<span>✳</span></span><span>Tech <span class="brand-light">With Ima</span><small>DATA STRUCTURE LAB</small></span></a>
+      <div class="nav-label">RUANG BELAJAR</div>
+      <button class="nav-link active" data-view="overview"><span class="nav-icon">◈</span>Beranda<span class="nav-end">↗</span></button>
+      <div class="nav-label topic-label">LINEAR</div>
+      <button class="nav-link topic-link" data-topic="array"><span class="topic-dot coral"></span>Array</button>
+      <button class="nav-link topic-link" data-topic="linked"><span class="topic-dot mint"></span>Linked List</button>
+      <button class="nav-link topic-link" data-topic="stack"><span class="topic-dot violet"></span>Stack</button>
+      <button class="nav-link topic-link" data-topic="queue"><span class="topic-dot yellow"></span>Queue</button>
+      <div class="nav-label topic-label">NON-LINEAR</div>
+      <button class="nav-link topic-link" data-topic="tree"><span class="topic-dot blue"></span>Tree</button>
+      <button class="nav-link topic-link" data-topic="graph"><span class="topic-dot pink"></span>Graph</button>
+      <div class="sidebar-bottom"><div class="sidebar-note"><span class="sparkle">✳</span><div><b>Belajar sambil mencoba</b><p>Ubah data dan lihat apa yang terjadi.</p></div></div><div class="sidebar-foot">DIBUAT UNTUK MEMAHAMI, BUKAN MENGHAFAL.</div></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div class="breadcrumb"><span>RUANG BELAJAR</span><span class="crumb-sep">/</span><b id="breadcrumb-name">BERANDA</b></div><div class="top-right"><span class="online-pill"><i></i> LAB INTERAKTIF</span><button class="icon-btn" id="help-button" aria-label="Petunjuk">?</button></div></header>
+
+      <section id="overview-view" class="view">
+        <div class="hero"><div class="hero-copy"><div class="eyebrow"><span class="eyebrow-star">✳</span> PETA BELAJAR • 6 STRUKTUR</div><h1>Setiap data punya<br />cara <span class="highlight">bergerak.</span></h1><p>Kenali cara komputer menyimpan dan mengatur data. Jelajahi strukturnya, coba operasinya, lalu temukan mana yang paling tepat.</p><a href="#explore" class="primary-btn" id="start-learning">Mulai menjelajah <span>↘</span></a></div><div class="hero-art" aria-label="Ilustrasi jaringan data"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="orbit-node node-a">A</div><div class="orbit-node node-b">B</div><div class="orbit-node node-c">C</div><div class="orbit-node node-d">D</div><div class="orbit-core">DATA<br /><small>IN MOTION</small></div><span class="art-label art-label-one">AKSES LANGSUNG</span><span class="art-label art-label-two">JARINGAN</span><span class="art-cross">✳</span><span class="art-circle"></span></div><div class="hero-index">GULIR UNTUK MENJELAJAH <span>↓</span></div></div>
+        <div class="section-heading" id="explore"><div><div class="eyebrow">MULAI DARI SINI</div><h2>Pilih cara data tersusun<span class="period">.</span></h2></div><span class="section-count">6 TOPIK <span>·</span> 2 KATEGORI</span></div>
+        <div class="category-divider"><b>STRUKTUR LINEAR</b><small>Elemen tersusun berurutan, satu demi satu.</small><i></i></div>
+        <div class="topic-grid" id="topic-grid-linear"></div>
+        <div class="category-divider non-linear"><b>STRUKTUR NON-LINEAR</b><small>Hubungan bercabang atau saling terhubung.</small><i></i></div>
+        <div class="topic-grid two-grid" id="topic-grid-nonlinear"></div>
+        <div class="compare-callout"><div class="callout-mark">⇄</div><div><b>Sudah melihat semuanya?</b><p>Bandingkan enam struktur sekaligus, operasi demi operasi.</p></div><button id="open-compare" class="text-btn">Lihat perbandingan <span>→</span></button></div>
+        <footer class="site-footer"><span>TECH WITH IMA <i>·</i> LABORATORIUM STRUKTUR DATA</span><span>DIRANCANG UNTUK BELAJAR DENGAN MELAKUKAN <b>✳</b></span></footer>
+      </section>
+
+      <section id="detail-view" class="view hidden">
+        <div class="detail-heading"><div><div id="topic-category" class="eyebrow"></div><h1 id="topic-title"></h1><p id="topic-subtitle"></p></div><button id="back-button" class="back-btn">← <span>Semua struktur</span></button></div>
+        <div class="detail-layout"><div class="main-column">
+          <article class="panel simulator-panel"><div class="panel-top"><div><span class="panel-kicker">RUANG SIMULASI <i>● LANGSUNG</i></span><h2>Struktur, sedang bergerak<span class="period">.</span></h2></div><button class="reset-btn" id="reset-sim">↺ <span>Reset</span></button></div><p id="sim-hint" class="panel-description"></p><div class="visual-stage" id="visual-stage"></div><div class="sim-controls"><label for="value-input" id="input-label">Nilai</label><input id="value-input" maxlength="8" autocomplete="off" placeholder="cth. 42" /><select id="position-input" aria-label="Posisi"><option value="end">Posisi terakhir</option><option value="start">Posisi pertama</option></select><button class="action-btn" id="action-primary">Tambah <span>↗</span></button><button class="secondary-action" id="action-secondary">Ambil</button></div><div id="sim-message" class="sim-message" aria-live="polite">Coba operasi pada struktur ini.</div></article>
+          <div class="info-grid"><article class="panel info-card"><div class="eyebrow">01 / PERAN</div><h3>Fungsi utama</h3><p id="purpose-text"></p></article><article class="panel info-card"><div class="eyebrow">02 / ALASAN</div><h3>Mengapa ada?</h3><p id="why-text"></p></article><article class="panel info-card wide-card"><div class="eyebrow">03 / CARA KERJA</div><h3 id="how-title"></h3><p id="how-text"></p><div class="trait-row" id="trait-row"></div></article></div>
+          <article class="panel complexity-panel"><div class="panel-top"><div><div class="eyebrow">04 / BIAYA KOMPUTASI</div><h2>Kompleksitas waktu<span class="period">.</span></h2></div><span class="big-o">NOTASI BIG O</span></div><p class="panel-description">Semakin ke kiri, operasi cenderung semakin efisien saat jumlah elemen bertambah. Waktu aktual juga dipengaruhi implementasi dan hardware.</p><div id="complexity-rows"></div><div class="complexity-foot"><span><i class="legend-dot fast"></i> O(1) konstan</span><span><i class="legend-dot mid"></i> O(log n) logaritmik</span><span><i class="legend-dot slow"></i> O(n) linear</span><span><i class="legend-dot slower"></i> O(n log n) / O(n²)</span></div></article>
+          <article class="panel pros-panel"><div class="eyebrow">05 / TRADE-OFF</div><h2>Setiap pilihan ada harganya<span class="period">.</span></h2><div class="pros-cons"><div><h3><span class="pros-icon">+</span> Kelebihan</h3><ul id="pros-list"></ul></div><div><h3><span class="cons-icon">−</span> Keterbatasan</h3><ul id="cons-list"></ul></div></div></article>
+        </div><aside class="side-column"><article class="panel quick-panel"><div class="eyebrow">RINGKASAN CEPAT</div><div class="quick-stat"><span>Tipe struktur</span><b id="stat-type"></b></div><div class="quick-stat"><span>Aturan urutan</span><b id="stat-order"></b></div><div class="quick-stat"><span>Akses elemen</span><b id="stat-access"></b></div><div class="quick-stat"><span>Struktur fisik</span><b id="stat-memory"></b></div></article><article class="panel use-panel"><div class="eyebrow">SERING DIPAKAI UNTUK</div><div id="use-cases"></div></article><article class="panel run-panel"><div class="eyebrow">CARA MENJALANKAN</div><h3>Logikanya dalam kode<span class="period">.</span></h3><p id="run-explanation"></p><div class="mini-code" id="pseudo-code"></div><span class="code-note">PSEUDOCODE • VERSI SEDERHANA</span></article><article class="panel next-panel"><span class="next-kicker">LANJUT BELAJAR</span><h3 id="next-title"></h3><p id="next-text"></p><button id="next-button" class="next-btn">Lihat topik berikutnya <span>→</span></button></article></aside></div>
+      </section>
+
+      <section id="compare-view" class="view hidden"><div class="detail-heading"><div><div class="eyebrow">MEJA PERBANDINGAN</div><h1>Enam struktur, satu pandangan<span class="period">.</span></h1><p>Bandingkan sifat pentingnya sebelum memilih struktur yang paling cocok.</p></div><button id="compare-back" class="back-btn">← <span>Beranda</span></button></div><article class="panel compare-panel"><div class="table-scroll"><table id="compare-table"></table></div><div class="compare-note"><span>✳</span><p>Notasi kompleksitas menggambarkan pertumbuhan jumlah operasi, bukan waktu dalam detik. Trade-off nyata bergantung pada ukuran data, implementasi, dan pola penggunaan.</p></div></article><div class="compare-bottom" id="compare-takeaways"></div><footer class="site-footer"><span>TECH WITH IMA <i>·</i> LABORATORIUM STRUKTUR DATA</span><span>DIRANCANG UNTUK BELAJAR DENGAN MELAKUKAN <b>✳</b></span></footer></section>
+      </main>
+  </div>
+  <dialog id="help-dialog"><form method="dialog"><button class="dialog-close" aria-label="Tutup">×</button><div class="eyebrow">PETUNJUK SINGKAT</div><h2>Belajar dengan mencoba.</h2><p>Pilih satu kartu struktur data, lalu tekan tombol operasi untuk mengubah visualisasi. Reset akan mengembalikan data contoh.</p><p>Pada simulator Tree, masukkan angka untuk menambah node ke binary search tree. Pada Graph, tombol Tambah menambahkan node dan tombol Hubungkan memasang sisi antarnode.</p><button class="action-btn dialog-ok">Mengerti, ayo mulai <span>↗</span></button></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
